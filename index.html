@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Outreach OS — Cold to Conversations</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--navy:#0a0e1a;--navy2:#0f1528;--navy3:#141c35;--navy4:#1a2340;
+--glass:rgba(20,28,53,0.7);--glass2:rgba(255,255,255,0.04);
+--border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.14);
+--text:#e8eaf6;--text2:#8892b0;--text3:#4a5578;
+--mg:linear-gradient(135deg,#e91e8c,#7c3aed);
+--pink:#e91e8c;--violet:#7c3aed;--violet2:#a855f7;
+--green:#00e5a0;--amber:#ffb800;--red:#ff4757;
+--font:'Inter',system-ui,sans-serif;
+--radius:12px;--radius2:8px;
+}
+.y2k{
+--navy:#000510;--navy2:#000820;--navy3:#000d30;--navy4:#001040;
+--glass:rgba(0,5,20,0.8);--glass2:rgba(0,200,255,0.04);
+--border:rgba(0,200,255,0.2);--border2:rgba(255,0,200,0.3);
+--text:#00ffff;--text2:#ff00cc;--text3:#0066ff;
+--pink:#ff00cc;--violet:#0066ff;--violet2:#00ccff;
+--green:#00ff88;
+font-family:'Courier New',monospace!important;
+}
+.y2k *{font-family:'Courier New',monospace!important}
+.y2k .mg-text{background:linear-gradient(90deg,#ff00cc,#00ffff,#ff00cc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+body{background:var(--navy);color:var(--text);font-family:var(--font);min-height:100vh;overflow-x:hidden}
+
+.app{display:flex;height:100vh;overflow:hidden}
+.sidebar{width:210px;min-width:210px;background:var(--navy2);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
+.main{flex:1;overflow-y:auto;background:var(--navy)}
+
+.logo{padding:20px 16px 16px;border-bottom:1px solid var(--border)}
+.logo-mark{font-size:15px;font-weight:700;letter-spacing:-0.5px}
+.logo-mark .mg-text{background:var(--mg);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.logo-sub{font-size:10px;color:var(--text3);margin-top:2px;letter-spacing:1px;text-transform:uppercase}
+
+.nav{flex:1;padding:12px 8px;overflow-y:auto}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--radius2);cursor:pointer;font-size:13px;color:var(--text2);transition:all .2s;margin-bottom:2px;border:1px solid transparent}
+.nav-item:hover{background:var(--glass2);color:var(--text);border-color:var(--border)}
+.nav-item.active{background:rgba(124,58,237,0.15);color:var(--violet2);border-color:rgba(124,58,237,0.3)}
+.nav-item i{font-size:16px;width:18px;text-align:center}
+.nav-section{font-size:10px;color:var(--text3);padding:10px 10px 4px;letter-spacing:1px;text-transform:uppercase}
+.sidebar-footer{padding:12px 8px;border-top:1px solid var(--border)}
+
+.y2k-btn{width:100%;padding:8px;border-radius:var(--radius2);border:1px solid var(--border2);background:var(--glass2);color:var(--text2);font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .2s;letter-spacing:.5px;font-family:inherit}
+.y2k-btn:hover{border-color:var(--pink);color:var(--pink)}
+.y2k-btn.active{background:rgba(233,30,140,0.1);border-color:var(--pink);color:var(--pink)}
+
+.page{padding:28px 32px;max-width:1200px}
+.page-header{margin-bottom:24px}
+.page-title{font-size:22px;font-weight:700;letter-spacing:-0.5px}
+.page-sub{font-size:13px;color:var(--text2);margin-top:4px}
+
+.card{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);padding:16px;backdrop-filter:blur(10px)}
+.card-sm{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius2);padding:12px}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.kpi-card{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;position:relative;overflow:hidden}
+.kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--mg)}
+.kpi-label{font-size:11px;color:var(--text2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px}
+.kpi-value{font-size:28px;font-weight:700;letter-spacing:-1px}
+.kpi-delta{font-size:11px;margin-top:4px}
+.up{color:var(--green)}.down{color:var(--red)}.neutral{color:var(--text3)}
+
+.mg-text{background:var(--mg);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:500}
+.badge-hot{background:rgba(233,30,140,0.15);color:#ff6eb4;border:1px solid rgba(233,30,140,0.25)}
+.badge-warm{background:rgba(255,184,0,0.12);color:#ffb800;border:1px solid rgba(255,184,0,0.25)}
+.badge-cold{background:rgba(74,85,120,0.3);color:var(--text2);border:1px solid var(--border)}
+.badge-new{background:rgba(0,229,160,0.12);color:var(--green);border:1px solid rgba(0,229,160,0.25)}
+.badge-violet{background:rgba(124,58,237,0.15);color:var(--violet2);border:1px solid rgba(124,58,237,0.3)}
+
+.heat-bar{height:4px;border-radius:2px;background:rgba(255,255,255,0.08);overflow:hidden;margin-top:6px}
+.heat-fill{height:100%;border-radius:2px;background:var(--mg);transition:width .8s ease}
+
+.lead-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s}
+.lead-row:hover{background:var(--glass2)}
+.lead-row:last-child{border-bottom:none}
+.avatar{width:36px;height:36px;min-width:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+.lead-name{font-size:13px;font-weight:500;color:var(--text)}
+.lead-role{font-size:11px;color:var(--text2)}
+.lead-signal{font-size:11px;color:var(--text3);font-style:italic;margin-top:2px}
+.score-chip{min-width:34px;height:34px;border-radius:var(--radius2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;border:1px solid}
+
+.seq-step{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.seq-step:last-child{border-bottom:none}
+.step-num{width:24px;height:24px;min-width:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;background:rgba(124,58,237,0.2);color:var(--violet2);border:1px solid rgba(124,58,237,0.3)}
+.step-connector{width:1px;height:20px;background:rgba(124,58,237,0.25);margin-left:11px;margin-top:-2px}
+
+.flow-item{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:var(--radius2);margin-bottom:8px;border:1px solid var(--border);background:var(--glass2);cursor:pointer;transition:all .15s}
+.flow-item:hover{border-color:var(--border2);background:var(--glass)}
+.flow-check{width:18px;height:18px;min-width:18px;border-radius:4px;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:10px}
+.flow-check.done{background:rgba(0,229,160,0.15);border-color:var(--green);color:var(--green)}
+
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid var(--border2);background:var(--glass2);color:var(--text2);transition:all .2s}
+.chip:hover{border-color:var(--violet);color:var(--violet2);background:rgba(124,58,237,0.1)}
+.chip-grid{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+
+.dm-field{width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border2);border-radius:var(--radius2);padding:10px 12px;color:var(--text);font-size:13px;font-family:inherit;resize:none;outline:none;transition:border .2s}
+.dm-field:focus{border-color:rgba(124,58,237,0.5)}
+.proof-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:11px;cursor:pointer;background:rgba(124,58,237,0.12);color:var(--violet2);border:1px solid rgba(124,58,237,0.25);transition:all .2s}
+.proof-chip:hover,.proof-chip.sel{background:rgba(124,58,237,0.25);border-color:var(--violet2)}
+
+.tabs{display:flex;gap:4px;padding:4px;background:var(--glass2);border:1px solid var(--border);border-radius:var(--radius2);margin-bottom:20px;width:fit-content}
+.tab{padding:7px 16px;border-radius:6px;font-size:12px;font-weight:500;cursor:pointer;color:var(--text2);transition:all .2s;border:1px solid transparent}
+.tab.active{background:rgba(124,58,237,0.2);color:var(--violet2);border-color:rgba(124,58,237,0.35)}
+.tab:hover:not(.active){color:var(--text)}
+
+.filter-bar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.filter-sel{background:var(--glass2);border:1px solid var(--border);border-radius:var(--radius2);color:var(--text2);font-size:12px;padding:6px 10px;outline:none;cursor:pointer;font-family:inherit}
+.filter-sel option{background:var(--navy2)}
+.filter-sel:focus{border-color:rgba(124,58,237,0.5)}
+
+.oauth-box{border:1px dashed rgba(124,58,237,0.4);border-radius:var(--radius);padding:40px 24px;text-align:center;background:rgba(124,58,237,0.04)}
+
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:var(--radius2);font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;border:none;font-family:inherit}
+.btn-mg{background:var(--mg);color:#fff}
+.btn-mg:hover{opacity:.9;transform:translateY(-1px)}
+.btn-ghost{background:var(--glass2);border:1px solid var(--border2);color:var(--text2)}
+.btn-ghost:hover{border-color:var(--violet);color:var(--violet2)}
+
+.wq-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--border);transition:background .15s;cursor:pointer}
+.wq-row:hover{background:var(--glass2)}
+.ev-pill{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:10px;font-size:10px}
+.ev-view{background:rgba(124,58,237,0.12);color:var(--violet2)}
+.ev-open{background:rgba(255,184,0,0.12);color:var(--amber)}
+.ev-click{background:rgba(0,229,160,0.12);color:var(--green)}
+.ev-reply{background:rgba(233,30,140,0.15);color:#ff6eb4}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+
+.li-status{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:var(--radius2);background:rgba(10,102,194,0.1);border:1px solid rgba(10,102,194,0.25);font-size:12px;color:#6aabdf;margin-bottom:16px}
+.li-dot{width:8px;height:8px;border-radius:50%;background:#6aabdf;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+.ai-loading{display:flex;align-items:center;gap:8px;color:var(--text3);font-size:12px;padding:10px 0}
+.dot-anim span{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--violet2);animation:dot .8s ease-in-out infinite}
+.dot-anim span:nth-child(2){animation-delay:.15s}
+.dot-anim span:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,80%,100%{transform:scale(0.6);opacity:.5}40%{transform:scale(1);opacity:1}}
+
+.main::-webkit-scrollbar{width:4px}
+.main::-webkit-scrollbar-track{background:transparent}
+.main::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+
+.section{display:none}.section.visible{display:block}
+
+.sig-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:12px}
+.sig-label{width:90px;color:var(--text2);font-size:11px}
+.sig-track{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,0.06)}
+.sig-fill{height:100%;border-radius:3px;background:var(--mg)}
+.sig-val{width:28px;text-align:right;font-size:11px;color:var(--text2)}
+
+.prompt-btn{background:var(--glass2);border:1px solid var(--border2);color:var(--text2);border-radius:var(--radius2);padding:6px 12px;font-size:12px;cursor:pointer;transition:all .2s;font-family:inherit}
+.prompt-btn:hover{border-color:var(--violet);color:var(--violet2)}
+
+@media(max-width:768px){
+.sidebar{width:60px;min-width:60px}
+.nav-item span,.logo-sub,.logo-mark .title-text,.nav-section,.sidebar-footer .y2k-btn span{display:none}
+.logo-mark{font-size:12px}
+.page{padding:16px}
+.kpi-grid{grid-template-columns:1fr 1fr}
+.two-col{grid-template-columns:1fr}
+.three-col{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="app" id="app">
+
+<!-- Sidebar -->
+<div class="sidebar">
+<div class="logo">
+<div class="logo-mark"><span class="mg-text">OUTREACH</span> OS</div>
+<div class="logo-sub">Cold → Conversations</div>
+</div>
+<div class="nav">
+<div class="nav-section">Core</div>
+<div class="nav-item active" onclick="nav('deck',this)" title="Command Deck"><i class="ti ti-layout-dashboard"></i><span>Command Deck</span></div>
+<div class="nav-item" onclick="nav('radar',this)" title="Lead Radar"><i class="ti ti-radar"></i><span>Lead Radar</span></div>
+<div class="nav-item" onclick="nav('queue',this)" title="Warm Queue"><i class="ti ti-flame"></i><span>Warm Queue</span></div>
+<div class="nav-section">Studio</div>
+<div class="nav-item" onclick="nav('seq',this)" title="Sequence Lab"><i class="ti ti-git-branch"></i><span>Sequence Lab</span></div>
+<div class="nav-item" onclick="nav('dm',this)" title="DM Studio"><i class="ti ti-message-bolt"></i><span>DM Studio</span></div>
+<div class="nav-section">Connect</div>
+<div class="nav-item" onclick="nav('li',this)" title="LinkedIn Sync"><i class="ti ti-brand-linkedin"></i><span>LinkedIn Sync</span></div>
+</div>
+<div class="sidebar-footer">
+<button class="y2k-btn" id="y2kBtn" onclick="toggleY2K()">
+<i class="ti ti-stars"></i><span>Y2K MODE</span>
+</button>
+</div>
+</div>
+
+<!-- Main Content -->
+<div class="main" id="mainArea">
+
+<!-- ═══════════════════════════════════════════
+COMMAND DECK
+═══════════════════════════════════════════ -->
+<div class="section visible" id="sec-deck">
+<div class="page">
+<div class="page-header">
+<div class="page-title">Command Deck <span style="font-size:13px;color:var(--text3);font-weight:400;margin-left:8px" id="todayDate"></span></div>
+<div class="page-sub">Your daily outreach overview. Ship conversations, not cold messages.</div>
+</div>
+
+<div class="kpi-grid">
+<div class="kpi-card">
+<div class="kpi-label">Messages Sent</div>
+<div class="kpi-value mg-text">47</div>
+<div class="kpi-delta up"><i class="ti ti-trending-up" style="font-size:11px"></i> +12 vs yesterday</div>
+</div>
+<div class="kpi-card">
+<div class="kpi-label">Reply Rate</div>
+<div class="kpi-value">23<span style="font-size:16px;color:var(--text2)">%</span></div>
+<div class="kpi-delta up"><i class="ti ti-trending-up" style="font-size:11px"></i> +4% this week</div>
+</div>
+<div class="kpi-card">
+<div class="kpi-label">Warm Leads</div>
+<div class="kpi-value" style="color:var(--pink)">14</div>
+<div class="kpi-delta neutral">3 need follow-up today</div>
+</div>
+<div class="kpi-card">
+<div class="kpi-label">Follow-ups Due</div>
+<div class="kpi-value" style="color:var(--amber)">9</div>
+<div class="kpi-delta down"><i class="ti ti-clock" style="font-size:11px"></i> 2 overdue</div>
+</div>
+</div>
+
+<div class="two-col" style="margin-bottom:20px">
+<div class="card">
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+<div style="font-size:14px;font-weight:600">Today's Flow</div>
+<span class="badge badge-new">9 actions</span>
+</div>
+<div id="flowList"></div>
+</div>
+<div class="card">
+<div style="font-size:14px;font-weight:600;margin-bottom:14px">Quick-Launch Sequences</div>
+<div class="chip-grid">
+<div class="chip" onclick="nav('seq',document.querySelectorAll('.nav-item')[3])"><i class="ti ti-send" style="font-size:13px"></i>Cold Intro</div>
+<div class="chip" onclick="launchSeq('proof')"><i class="ti ti-certificate" style="font-size:13px"></i>Proof Bump</div>
+<div class="chip" onclick="launchSeq('nudge')"><i class="ti ti-hand-stop" style="font-size:13px"></i>Soft Nudge</div>
+<div class="chip" onclick="launchSeq('collab')"><i class="ti ti-palette" style="font-size:13px"></i>Creator Collab</div>
+</div>
+<div style="font-size:13px;color:var(--text2);margin-top:8px;margin-bottom:12px">Weekly messages sent</div>
+<div id="sparkWrap"></div>
+</div>
+</div>
+
+<div class="card">
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+<div style="font-size:14px;font-weight:600">Hottest Leads Right Now</div>
+<button class="prompt-btn" onclick="nav('radar',document.querySelectorAll('.nav-item')[1])">View Radar →</button>
+</div>
+<div id="deckLeads"></div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+LEAD RADAR
+═══════════════════════════════════════════ -->
+<div class="section" id="sec-radar">
+<div class="page">
+<div class="page-header">
+<div class="page-title">Lead Radar</div>
+<div class="page-sub">Ranked by live signals — posts, hiring clues, engagement, mutual context.</div>
+</div>
+<div class="filter-bar">
+<select class="filter-sel" onchange="filterLeads(this.value)" aria-label="Filter by signal strength">
+<option value="all">All Signals</option>
+<option value="hot">🔥 Hot Only</option>
+<option value="warm">Warm Only</option>
+<option value="cold">Cold Only</option>
+</select>
+<select class="filter-sel" aria-label="Filter by lead wave">
+<option>All Waves</option>
+<option>Wave 1 – Founders</option>
+<option>Wave 2 – Heads of Growth</option>
+<option>Wave 3 – Content Leads</option>
+</select>
+<select class="filter-sel" aria-label="Filter by company stage">
+<option>All Stages</option>
+<option>Seed → Series A</option>
+<option>Series B+</option>
+<option>Enterprise</option>
+</select>
+</div>
+<div class="card" style="padding:0;overflow:hidden">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 80px;padding:10px 14px;border-bottom:1px solid var(--border);font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.6px">
+<div>Prospect</div><div>Top Signal</div><div>Heat</div><div>Stage</div><div style="text-align:right">Score</div>
+</div>
+<div id="radarRows"></div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+WARM QUEUE
+═══════════════════════════════════════════ -->
+<div class="section" id="sec-queue">
+<div class="page">
+<div class="page-header">
+<div class="page-title">Warm Queue</div>
+<div class="page-sub">Auto-promoted leads ranked by engagement signals. Act before they go cold.</div>
+</div>
+<div class="three-col" style="margin-bottom:20px">
+<div class="card-sm" style="text-align:center">
+<div style="font-size:22px;font-weight:700;color:var(--pink)">6</div>
+<div style="font-size:11px;color:var(--text2)">Profile Views</div>
+</div>
+<div class="card-sm" style="text-align:center">
+<div style="font-size:22px;font-weight:700;color:var(--amber)">4</div>
+<div style="font-size:11px;color:var(--text2)">Email Opens</div>
+</div>
+<div class="card-sm" style="text-align:center">
+<div style="font-size:22px;font-weight:700;color:var(--green)">2</div>
+<div style="font-size:11px;color:var(--text2)">Link Clicks</div>
+</div>
+</div>
+<div class="card" style="padding:0;overflow:hidden">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr 140px;padding:10px 14px;border-bottom:1px solid var(--border);font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.6px">
+<div>Lead</div><div>Heat Score</div><div>Events</div><div style="text-align:right">Action</div>
+</div>
+<div id="queueRows"></div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+SEQUENCE LAB
+═══════════════════════════════════════════ -->
+<div class="section" id="sec-seq">
+<div class="page">
+<div class="page-header">
+<div class="page-title">Sequence Lab</div>
+<div class="page-sub">Multi-step cadences with smart delays. Email + LinkedIn in one flow.</div>
+</div>
+<div class="tabs" id="seqTabs">
+<div class="tab active" onclick="switchSeq('cold',this)">Cold Intro</div>
+<div class="tab" onclick="switchSeq('proof',this)">Proof Bump</div>
+<div class="tab" onclick="switchSeq('nudge',this)">Soft Nudge</div>
+<div class="tab" onclick="switchSeq('collab',this)">Creator Collab</div>
+</div>
+<div class="two-col">
+<div class="card">
+<div style="font-size:13px;font-weight:600;margin-bottom:14px">Sequence Steps</div>
+<div id="seqSteps"></div>
+<button class="btn btn-ghost" style="margin-top:14px;font-size:12px" onclick="addStep()">
+<i class="ti ti-plus" style="font-size:14px"></i>Add Step
+</button>
+</div>
+<div class="card">
+<div style="font-size:13px;font-weight:600;margin-bottom:14px">Sequence Stats</div>
+<div id="seqStats"></div>
+<div style="margin-top:16px">
+<div style="font-size:12px;color:var(--text2);margin-bottom:10px">Send to lead wave</div>
+<div class="chip-grid">
+<div class="chip" style="font-size:11px">Wave 1 – Founders</div>
+<div class="chip" style="font-size:11px">Wave 2 – Growth</div>
+<div class="chip" style="font-size:11px">Wave 3 – Content</div>
+</div>
+<button class="btn btn-mg" style="margin-top:14px;width:100%;justify-content:center">
+<i class="ti ti-player-play" style="font-size:14px"></i>Launch Sequence
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+DM STUDIO
+═══════════════════════════════════════════ -->
+<div class="section" id="sec-dm">
+<div class="page">
+<div class="page-header">
+<div class="page-title">DM Studio</div>
+<div class="page-sub">Personalized messages powered by lead signals and proof points.</div>
+</div>
+<div class="two-col">
+<div>
+<div class="card" style="margin-bottom:14px">
+<div style="font-size:13px;font-weight:600;margin-bottom:12px">Select Lead</div>
+<div id="dmLeadPicker"></div>
+</div>
+<div class="card">
+<div style="font-size:13px;font-weight:600;margin-bottom:10px">Proof Points</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px" id="proofPoints"></div>
+</div>
+</div>
+<div class="card" style="display:flex;flex-direction:column;gap:12px">
+<div style="font-size:13px;font-weight:600">Compose Message</div>
+<div style="display:flex;gap:8px">
+<div class="chip" onclick="setChannel('li',this)" style="font-size:11px;background:rgba(10,102,194,0.1);border-color:rgba(10,102,194,0.3);color:#6aabdf" id="ch-li">
+<i class="ti ti-brand-linkedin" style="font-size:13px"></i>LinkedIn DM
+</div>
+<div class="chip" onclick="setChannel('em',this)" style="font-size:11px" id="ch-em">
+<i class="ti ti-mail" style="font-size:13px"></i>Email
+</div>
+</div>
+<textarea class="dm-field" id="dmText" rows="9" placeholder="Select a lead and click Generate to craft a personalized message…"></textarea>
+<div id="dmAiState"></div>
+<div style="display:flex;gap:8px">
+<button class="btn btn-mg" onclick="generateDM()" style="flex:1;justify-content:center">
+<i class="ti ti-sparkles" style="font-size:14px"></i>Generate Message
+</button>
+<button class="btn btn-ghost" onclick="copyDM()" title="Copy to clipboard">
+<i class="ti ti-copy" style="font-size:14px"></i>
+</button>
+</div>
+<div id="copyConfirm" style="font-size:11px;color:var(--green);display:none;text-align:center">
+<i class="ti ti-check" style="font-size:11px"></i> Copied to clipboard
+</div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+LINKEDIN SYNC
+═══════════════════════════════════════════ -->
+<div class="section" id="sec-li">
+<div class="page">
+<div class="page-header">
+<div class="page-title">LinkedIn Connector</div>
+<div class="page-sub">Sync prospects, pull engagement signals, and auto-enrich your lead radar.</div>
+</div>
+
+<div id="liConnected" style="display:none">
+<div class="li-status">
+<div class="li-dot"></div>
+Connected as <strong style="color:var(--text);margin:0 4px">Alex Carter</strong> · Last synced 4 min ago
+</div>
+<div class="three-col" style="margin-bottom:20px">
+<div class="card-sm" style="text-align:center">
+<div style="font-size:22px;font-weight:700;color:var(--violet2)">312</div>
+<div style="font-size:11px;color:var(--text2)">Connections Synced</div>
+</div>
+<div class="card-sm" style="text-align:center">
+<div style="font-size:22px;font-weight:700;color:var(--green)">28</div>
+<div style="font-size:11px;color:var(--text2)">New Prospects Found</div>
+</div>
+<div class="card-sm" style="text-align:center">
+<div style="font-size:22px;font-weight:700;color:var(--amber)">9</div>
+<div style="font-size:11px;color:var(--text2)">Profile Views Detected</div>
+</div>
+</div>
+<div class="card">
+<div style="font-size:13px;font-weight:600;margin-bottom:14px">Sync Settings</div>
+<div style="display:flex;flex-direction:column;gap:12px;font-size:13px">
+<label style="display:flex;align-items:center;gap:10px;color:var(--text2);cursor:pointer">
+<input type="checkbox" checked> Auto-enrich lead radar with post activity
+</label>
+<label style="display:flex;align-items:center;gap:10px;color:var(--text2);cursor:pointer">
+<input type="checkbox" checked> Detect hiring posts as strong signals
+</label>
+<label style="display:flex;align-items:center;gap:10px;color:var(--text2);cursor:pointer">
+<input type="checkbox"> Auto-promote warm leads from profile views
+</label>
+<label style="display:flex;align-items:center;gap:10px;color:var(--text2);cursor:pointer">
+<input type="checkbox" checked> Flag mutual connections as context boost
+</label>
+</div>
+<div style="display:flex;gap:8px;margin-top:16px">
+<button class="btn btn-mg"><i class="ti ti-refresh" style="font-size:14px"></i>Sync Now</button>
+<button class="btn btn-ghost" onclick="disconnectLI()"><i class="ti ti-unlink" style="font-size:14px"></i>Disconnect</button>
+</div>
+</div>
+</div>
+
+<div id="liDisconnected">
+<div class="oauth-box">
+<i class="ti ti-brand-linkedin" style="font-size:48px;color:#0a66c2;display:block;margin-bottom:16px"></i>
+<div style="font-size:18px;font-weight:600;margin-bottom:8px">Connect LinkedIn</div>
+<div style="font-size:13px;color:var(--text2);max-width:360px;margin:0 auto 24px;line-height:1.7">
+Sync your network, pull live post signals, detect hiring intent, and surface mutual context for every lead.
+</div>
+<button class="btn btn-mg" onclick="connectLI()" id="liAuthBtn">
+<i class="ti ti-brand-linkedin" style="font-size:14px"></i>Authorize with LinkedIn
+</button>
+<div style="font-size:11px;color:var(--text3);margin-top:12px">Simulated OAuth — no real credentials sent</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- /main -->
+</div><!-- /app -->
+
+<script>
+const leads = [
+{id:1,name:'Priya Nair',role:'Head of Growth · Luma AI',avatar:'PN',color:'#7c3aed',score:94,heat:92,temp:'hot',signal:'Posted "hiring growth hackers" 2h ago',stage:'Day 3 – Follow-up',events:['view','open','click']},
+{id:2,name:'Jordan Lee',role:'Founder · Orbital SaaS',avatar:'JL',color:'#e91e8c',score:88,heat:78,temp:'hot',signal:'Mutual: Sarah Kim · Liked your post',stage:'Day 1 – Cold Intro',events:['reply']},
+{id:3,name:'Marcus Webb',role:'VP Marketing · Dune Labs',avatar:'MW',color:'#0a66c2',score:76,heat:60,temp:'warm',signal:'Company raised Series B last week',stage:'Day 5 – Proof Bump',events:['view','open']},
+{id:4,name:'Chloe Santos',role:'Content Lead · Beam Media',avatar:'CS',color:'#00897b',score:71,heat:55,temp:'warm',signal:'Published viral thread on distribution',stage:'Day 1 – Cold Intro',events:['view']},
+{id:5,name:'Dev Patel',role:'CEO · Quill AI',avatar:'DP',color:'#f57c00',score:65,heat:42,temp:'warm',signal:'Launched new product — congrats hook',stage:'Not Started',events:['open']},
+{id:6,name:'Nora Kim',role:'Growth @ Finly',avatar:'NK',color:'#5c6bc0',score:54,heat:28,temp:'cold',signal:'No recent activity',stage:'Not Started',events:[]},
+{id:7,name:'Sam Torres',role:'Brand Dir · Nomad Studio',avatar:'ST',color:'#8d6e63',score:48,heat:18,temp:'cold',signal:'Followed you on LinkedIn yesterday',stage:'Not Started',events:['view']},
+];
+
+const seqs = {
+cold:{name:'Cold Intro',steps:[
+{ch:'li',label:'LinkedIn Connection Request',delay:'Day 1',msg:'Personalized note referencing a recent post.',icon:'ti-brand-linkedin'},
+{ch:'em',label:'Email – Value Hook',delay:'Day 3',msg:'Lead with insight, not ask. Reference their work.',icon:'ti-mail'},
+{ch:'li',label:'LinkedIn DM – Soft Follow-up',delay:'Day 6',msg:'Short, curious. "Did this land?" style nudge.',icon:'ti-brand-linkedin'},
+{ch:'em',label:'Email – Breakup / Pivot',delay:'Day 10',msg:'Permission to close or redirect the thread.',icon:'ti-mail'},
+],sent:47,opens:31,replies:11},
+proof:{name:'Proof Bump',steps:[
+{ch:'em',label:'Email – Case Study Drop',delay:'Day 1',msg:'Share a relevant result. One number, one story.',icon:'ti-mail'},
+{ch:'li',label:'LinkedIn DM – React to Post',delay:'Day 3',msg:'Genuine comment + soft bridge to your result.',icon:'ti-brand-linkedin'},
+{ch:'em',label:'Email – Social Proof Cluster',delay:'Day 7',msg:'3 logos. 3 lines. One ask.',icon:'ti-mail'},
+],sent:29,opens:22,replies:9},
+nudge:{name:'Soft Nudge',steps:[
+{ch:'li',label:'LinkedIn Like + Comment',delay:'Day 1',msg:'Engage with a recent post. No pitch yet.',icon:'ti-brand-linkedin'},
+{ch:'li',label:'LinkedIn DM – No Ask',delay:'Day 4',msg:'Share a resource they would find useful. Full stop.',icon:'ti-brand-linkedin'},
+{ch:'em',label:'Email – Light Check-in',delay:'Day 9',msg:'One sentence. Are they still thinking about X?',icon:'ti-mail'},
+],sent:18,opens:15,replies:6},
+collab:{name:'Creator Collab',steps:[
+{ch:'em',label:'Email – Collab Pitch',delay:'Day 1',msg:'Specific idea, clear upside for them.',icon:'ti-mail'},
+{ch:'li',label:'LinkedIn Share – Their Content',delay:'Day 3',msg:'Amplify their best post. Tag generously.',icon:'ti-brand-linkedin'},
+{ch:'em',label:'Email – Follow-up Idea',delay:'Day 6',msg:'Slightly different angle or hook.',icon:'ti-mail'},
+{ch:'li',label:'LinkedIn DM – Final Ask',delay:'Day 10',msg:'30-min chat or async collab proposal.',icon:'ti-brand-linkedin'},
+],sent:12,opens:10,replies:5},
+};
+
+const flowItems = [
+{done:true, label:'Send cold intro to Priya Nair',type:'send',lead:1},
+{done:true, label:'Proof bump for Marcus Webb',type:'send',lead:3},
+{done:false,label:'Follow up with Jordan Lee (Day 3)',type:'follow',lead:2},
+{done:false,label:'Review Chloe Santos – new post signal',type:'review',lead:4},
+{done:false,label:'Send sequence step to Dev Patel',type:'send',lead:5},
+{done:false,label:'Reply to warm lead: Jordan Lee',type:'reply',lead:2},
+{done:false,label:'Approve DM for Sam Torres',type:'review',lead:7},
+{done:false,label:'Launch Creator Collab – Wave 3',type:'launch',lead:null},
+{done:false,label:'Sync LinkedIn prospects',type:'sync',lead:null},
+];
+
+const proofs = ['3x reply rate for SaaS founders','$2M pipeline in 90 days','42% open rate case study','Named top tool – G2','Helped 200+ solo creators scale','Featured in Morning Brew'];
+
+let activeSeq = 'cold';
+let selectedLead = null;
+let channel = 'li';
+
+function init() {
+const d = new Date();
+document.getElementById('todayDate').textContent = d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+renderFlow();
+renderDeckLeads();
+renderRadar();
+renderQueue();
+renderSeq();
+renderDMLeads();
+renderProofs();
+renderSparkChart();
+}
+
+function typeIcon(t) {
+const map = {send:'ti-send',follow:'ti-clock',review:'ti-eye',reply:'ti-message',launch:'ti-player-play',sync:'ti-refresh'};
+return `<i class="ti ${map[t]||'ti-dot'}" style="font-size:14px;color:var(--text3)"></i>`;
+}
+
+function renderFlow() {
+document.getElementById('flowList').innerHTML = flowItems.map((f,i) => `<div class="flow-item" onclick="toggleFlow(${i})"><div class="flow-check ${f.done?'done':''}"> ${f.done?'<i class="ti ti-check" style="font-size:10px"></i>':''}</div><div style="flex:1"><div style="font-size:12px;color:${f.done?'var(--text3)':'var(--text)'};text-decoration:${f.done?'line-through':'none'}">${f.label}</div></div>${typeIcon(f.type)}</div>`).join('');
+}
+
+function toggleFlow(i) {flowItems[i].done = !flowItems[i].done; renderFlow();}
+
+function leadRowHTML(l) {
+const colors = {hot:'badge-hot',warm:'badge-warm',cold:'badge-cold'};
+return `<div class="lead-row" onclick="openDM(${l.id})"><div class="avatar" style="background:${l.color}22;color:${l.color}">${l.avatar}</div><div style="flex:1;min-width:0"><div class="lead-name">${l.name}</div><div class="lead-role">${l.role}</div><div class="lead-signal">${l.signal}</div><div class="heat-bar"><div class="heat-fill" style="width:${l.heat}%"></div></div></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><span class="badge ${colors[l.temp]}">${l.temp}</span><span style="font-size:11px;color:var(--text2)">${l.stage}</span></div></div>`;
+}
+
+function renderDeckLeads() {
+const top = leads.filter(l => l.temp === 'hot').slice(0,3);
+document.getElementById('deckLeads').innerHTML = top.map(l => leadRowHTML(l)).join('');
+}
+
+function renderRadar(filter = 'all') {
+const filtered = filter === 'all' ? leads : leads.filter(l => l.temp === filter);
+document.getElementById('radarRows').innerHTML = filtered.map(l => {
+const colors = {hot:'badge-hot',warm:'badge-warm',cold:'badge-cold'};
+const scoreColor = l.score >= 80 ? '#ff6eb4' : l.score >= 60 ? '#ffb800' : 'var(--text2)';
+return `<div class="lead-row" style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 80px" onclick="openDM(${l.id})"><div style="display:flex;align-items:center;gap:10px"><div class="avatar" style="width:32px;height:32px;min-width:32px;font-size:11px;background:${l.color}22;color:${l.color}">${l.avatar}</div><div><div class="lead-name" style="font-size:12px">${l.name}</div><div class="lead-role">${l.role.split('·')[0].trim()}</div></div></div><div style="display:flex;align-items:center"><div style="max-width:160px;font-size:11px;color:var(--text2);line-height:1.4">${l.signal.slice(0,46)}…</div></div><div style="display:flex;align-items:center"><div style="width:80px"><div class="heat-bar"><div class="heat-fill" style="width:${l.heat}%"></div></div><div style="font-size:10px;color:var(--text3);margin-top:3px">${l.heat}% heat</div></div></div><div style="display:flex;align-items:center"><span class="badge ${colors[l.temp]}">${l.temp}</span></div><div style="display:flex;align-items:center;justify-content:flex-end"><div class="score-chip" style="color:${scoreColor};border-color:${scoreColor}33;background:${scoreColor}11">${l.score}</div></div></div>`;
+}).join('');
+}
+
+function filterLeads(v) { renderRadar(v); }
+
+function evIcon(e) {
+return {view:'ti-eye',open:'ti-mail-opened',click:'ti-click',reply:'ti-message-reply'}[e] || 'ti-dot';
+}
+
+function renderQueue() {
+const sorted = [...leads].sort((a,b) => b.heat - a.heat);
+document.getElementById('queueRows').innerHTML = sorted.map(l => `<div class="wq-row" onclick="openDM(${l.id})"><div style="display:flex;align-items:center;gap:10px;flex:1;min-width:0"><div class="avatar" style="width:32px;height:32px;min-width:32px;font-size:11px;background:${l.color}22;color:${l.color}">${l.avatar}</div><div><div class="lead-name" style="font-size:12px">${l.name}</div><div class="lead-role">${l.role}</div></div></div><div style="flex:1"><div class="heat-bar" style="width:120px"><div class="heat-fill" style="width:${l.heat}%"></div></div><div style="font-size:10px;color:var(--text3);margin-top:3px">${l.heat}/100</div></div><div style="flex:1"><div style="display:flex;gap:6px;flex-wrap:wrap">${l.events.map(e=>`<span class="ev-pill ev-${e}"><i class="ti ${evIcon(e)}" style="font-size:10px"></i> ${e}</span>`).join('')}${l.events.length===0?'<span style="font-size:11px;color:var(--text3)">No signals yet</span>':''}</div></div><div style="text-align:right"><button class="btn btn-mg" style="padding:6px 12px;font-size:11px" onclick="event.stopPropagation();openDM(${l.id})">Reply Now</button></div></div>`).join('');
+}
+
+function renderSeq() {
+const s = seqs[activeSeq];
+document.getElementById('seqSteps').innerHTML = s.steps.map((st,i) => `<div>${i > 0 ? `<div class="step-connector"></div>` : ''}<div class="seq-step"><div><div class="step-num">${i+1}</div></div><div style="flex:1"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap"><i class="ti ${st.icon}" style="font-size:14px;color:${st.ch==='li'?'#6aabdf':'var(--violet2)'}"></i><div style="font-size:12px;font-weight:500">${st.label}</div><span class="badge badge-cold" style="font-size:10px">${st.delay}</span></div><div style="font-size:11px;color:var(--text2)">${st.msg}</div></div></div></div>`).join('');
+const replyPct = Math.round(s.replies / s.sent * 100);
+const openPct = Math.round(s.opens / s.sent * 100);
+document.getElementById('seqStats').innerHTML = `<div style="display:flex;flex-direction:column;gap:10px"><div class="sig-row"><div class="sig-label">Sent</div><div class="sig-track"><div class="sig-fill" style="width:${Math.min(100,s.sent)}%"></div></div><div class="sig-val">${s.sent}</div></div><div class="sig-row"><div class="sig-label">Open rate</div><div class="sig-track"><div class="sig-fill" style="width:${openPct}%"></div></div><div class="sig-val">${openPct}%</div></div><div class="sig-row"><div class="sig-label">Reply rate</div><div class="sig-track"><div class="sig-fill" style="width:${replyPct}%"></div></div><div class="sig-val">${replyPct}%</div></div></div>`;
+}
+
+function switchSeq(k, el) {
+activeSeq = k;
+document.querySelectorAll('#seqTabs .tab').forEach(t => t.classList.remove('active'));
+el.classList.add('active');
+renderSeq();
+}
+
+function addStep() {
+const s = seqs[activeSeq];
+s.steps.push({ch:'em',label:'New Step',delay:`Day ${s.steps.length * 3 + 1}`,msg:'Add your message here.',icon:'ti-mail'});
+renderSeq();
+}
+
+function launchSeq(key) {
+activeSeq = key;
+const tabs = document.querySelectorAll('#seqTabs .tab');
+const map = {cold:0,proof:1,nudge:2,collab:3};
+tabs.forEach(t => t.classList.remove('active'));
+if (tabs[map[key]]) tabs[map[key]].classList.add('active');
+nav('seq', document.querySelectorAll('.nav-item')[3]);
+}
+
+function renderDMLeads() {
+document.getElementById('dmLeadPicker').innerHTML = leads.slice(0,6).map(l => `<div class="lead-row" style="padding:8px 10px;border-radius:8px" onclick="selectDMLead(${l.id},this)"><div class="avatar" style="width:28px;height:28px;min-width:28px;font-size:10px;background:${l.color}22;color:${l.color}">${l.avatar}</div><div style="flex:1;min-width:0"><div class="lead-name" style="font-size:12px">${l.name}</div><div class="lead-role" style="font-size:10px">${l.role}</div></div><div class="heat-bar" style="width:60px"><div class="heat-fill" style="width:${l.heat}%"></div></div></div>`).join('');
+}
+
+function selectDMLead(id, row) {
+selectedLead = leads.find(l => l.id === id);
+document.querySelectorAll('#dmLeadPicker .lead-row').forEach(r => {r.style.background = ''; r.style.borderColor = '';});
+row.style.background = 'rgba(124,58,237,0.12)';
+row.style.border = '1px solid rgba(124,58,237,0.3)';
+}
+
+function renderProofs() {
+document.getElementById('proofPoints').innerHTML = proofs.map(p => `<div class="proof-chip" onclick="this.classList.toggle('sel')">${p}</div>`).join('');
+}
+
+function setChannel(c, el) {
+channel = c;
+document.getElementById('ch-li').style.background = c === 'li' ? 'rgba(10,102,194,0.15)' : '';
+document.getElementById('ch-li').style.borderColor = c === 'li' ? 'rgba(10,102,194,0.4)' : '';
+document.getElementById('ch-em').style.background = c === 'em' ? 'rgba(124,58,237,0.15)' : '';
+document.getElementById('ch-em').style.borderColor = c === 'em' ? 'rgba(124,58,237,0.4)' : '';
+}
+
+function generateDM() {
+if (!selectedLead) {document.getElementById('dmText').value = 'Please select a lead first.'; return;}
+const l = selectedLead;
+const sel = [...document.querySelectorAll('.proof-chip.sel')].map(p => p.textContent);
+const state = document.getElementById('dmAiState');
+state.innerHTML = `<div class="ai-loading"><div class="dot-anim"><span></span><span></span><span></span></div>Generating with lead signals…</div>`;
+document.getElementById('dmText').value = '';
+setTimeout(() => {
+const proofLine = sel.length ? `Quick proof: ${sel[0]}.` : '';
+const msgs = {
+li: `Hey ${l.name.split(' ')[0]},\n\nSaw your post about "${l.signal.slice(0,50).replace(/"/g,'')}" — that resonated with me.\n\nI work with ${l.role.split('·')[0].trim()}s on turning cold outreach into real conversations. ${proofLine}\n\nWould love to share one idea that's worked for similar teams. Worth a quick 15-min chat?\n\n— Alex`,
+em: `Subject: Quick idea for ${l.role.split('·')[0].trim()} at ${l.role.split('·')[1]?.trim()||'your company'}\n\nHey ${l.name.split(' ')[0]},\n\nNoticed ${l.signal.toLowerCase()} — congrats on the momentum.\n\n${proofLine ? `We've helped teams achieve: ${proofLine}` : 'I think there is a specific angle that maps well to what you are building.'}\n\nOpen to a 15-min swap? I will lead with value, no fluff.\n\nBest,\nAlex`
+};
+document.getElementById('dmText').value = msgs[channel] || msgs.li;
+state.innerHTML = '';
+}, 1400);
+}
+
+function copyDM() {
+const t = document.getElementById('dmText').value;
+if (!t) return;
+navigator.clipboard.writeText(t).then(() => {
+const c = document.getElementById('copyConfirm');
+c.style.display = 'block';
+setTimeout(() => { c.style.display = 'none'; }, 2000);
+}).catch(() => {});
+}
+
+function openDM(id) {
+selectedLead = leads.find(l => l.id === id);
+nav('dm', document.querySelectorAll('.nav-item')[4]);
+setTimeout(() => {
+renderDMLeads();
+const idx = leads.slice(0,6).findIndex(l => l.id === id);
+const rows = document.querySelectorAll('#dmLeadPicker .lead-row');
+if (rows[idx]) {
+rows[idx].style.background = 'rgba(124,58,237,0.12)';
+rows[idx].style.border = '1px solid rgba(124,58,237,0.3)';
+}
+}, 50);
+}
+
+function renderSparkChart() {
+const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const vals = [22,35,18,47,31,12,8];
+const max = Math.max(...vals);
+const bars = days.map((d,i) => {
+const h = Math.round(vals[i] / max * 60);
+return `<div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="font-size:10px;color:var(--text3)">${vals[i]}</div><div style="width:24px;height:60px;display:flex;align-items:flex-end"><div style="width:100%;height:${h}px;border-radius:3px;background:${i===3?'var(--mg)':'rgba(124,58,237,0.25)'}"></div></div><div style="font-size:10px;color:var(--text3)">${d}</div></div>`;
+}).join('');
+document.getElementById('sparkWrap').innerHTML = `<div style="display:flex;align-items:flex-end;gap:6px">${bars}</div>`;
+}
+
+function connectLI() {
+const btn = document.getElementById('liAuthBtn');
+btn.innerHTML = '<i class="ti ti-loader-2" style="font-size:14px"></i> Connecting…';
+btn.style.opacity = '0.7';
+btn.disabled = true;
+setTimeout(() => {
+document.getElementById('liDisconnected').style.display = 'none';
+document.getElementById('liConnected').style.display = 'block';
+}, 1800);
+}
+
+function disconnectLI() {
+document.getElementById('liConnected').style.display = 'none';
+const dis = document.getElementById('liDisconnected');
+dis.style.display = 'block';
+const btn = document.getElementById('liAuthBtn');
+btn.innerHTML = '<i class="ti ti-brand-linkedin" style="font-size:14px"></i> Authorize with LinkedIn';
+btn.style.opacity = '1';
+btn.disabled = false;
+}
+
+function toggleY2K() {
+const app = document.getElementById('app');
+const btn = document.getElementById('y2kBtn');
+app.classList.toggle('y2k');
+btn.classList.toggle('active');
+const on = app.classList.contains('y2k');
+btn.innerHTML = on ? '<i class="ti ti-stars"></i><span>EXIT Y2K</span>' : '<i class="ti ti-stars"></i><span>Y2K MODE</span>';
+}
+
+const sectionMap = {deck:'sec-deck',radar:'sec-radar',queue:'sec-queue',seq:'sec-seq',dm:'sec-dm',li:'sec-li'};
+
+function nav(id, el) {
+document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+document.getElementById(sectionMap[id]).classList.add('visible');
+document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+if (el) {
+el.classList.add('active');
+} else {
+const order = ['deck','radar','queue','seq','dm','li'];
+const items = document.querySelectorAll('.nav-item');
+const idx = order.indexOf(id);
+if (items[idx]) items[idx].classList.add('active');
+}
+document.getElementById('mainArea').scrollTop = 0;
+}
+
+init();
+</script>
+</body>
+</html>
